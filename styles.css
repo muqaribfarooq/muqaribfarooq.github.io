@@ -114,3 +114,15 @@ dialog img { display: block; width: 100%; height: min(70vh,800px); object-fit: c
  .print-foot {font-size:.8rem}
 }
 @media(prefers-reduced-motion:reduce) { .tiles img {transition:none} }
+.translation { padding-bottom: clamp(40px, 6vw, 76px) }
+.translation-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 24px 0 12px }
+.translation-pair div { padding: clamp(18px, 3vw, 34px); background: white }
+.translation-pair dt { color: var(--muted); font-weight: 600 }
+.translation-pair dd { margin-top: 12px; font: 400 clamp(1.45rem, 2.5vw, 2.15rem)/1.65 Georgia, serif }
+.resume-link { display: inline-block; margin-top: 14px; font-weight: 650 }
+@media (max-width: 680px) { .translation-pair { grid-template-columns: 1fr } }
+.about p + p { margin-top: 1em }
+.viewer-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap }
+.viewer-controls div { display: flex; gap: 8px }
+.viewer-controls button { font: inherit; color: var(--ink); background: white; padding: 8px 14px; border: 1px solid var(--line); border-radius: 5px; cursor: pointer }
+.viewer-controls button:hover { background: #e5eafb }
