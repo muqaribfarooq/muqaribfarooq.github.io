@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap");
 :root {
   --paper: #f5f5f1;
   --night: #121724;
@@ -146,3 +147,80 @@ dialog img { display: block; width: 100%; height: min(70vh,800px); object-fit: c
   .contact-panel { align-items: flex-start; flex-direction: column }
 }
 @media (max-width: 360px) { .hero h1 { font-size: clamp(2.8rem, 14vw, 3.2rem) } }
+
+/* Editorial theme: quiet contrast, case-study hierarchy, one accent. */
+:root {
+  --paper:#f8f8f5; --night:#102a2b; --ink:#18232c; --muted:#46545b;
+  --line:#d9e0de; --blue:#14584a; --pale:#bce2cc; --icon-inset:#fff;
+  background:var(--paper);
+  font:100%/1.58 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+a:focus-visible, button:focus-visible, summary:focus-visible { outline-color:#167d62 }
+.wrap, .hero { width:min(1120px,calc(100% - 96px)) }
+header, main > .wrap:first-child { background:var(--paper); color:var(--ink) }
+header { border-color:var(--line) }
+header nav { flex-wrap:wrap; gap:4px 22px; font-size:.93rem; font-weight:600; color:var(--muted) }
+header nav a, footer a { padding-block:8px }
+header nav a:hover, .brand:hover { color:var(--blue) }
+.brand { gap:10px; letter-spacing:-.025em }
+.monogram { width:35px; height:35px; background:var(--night); color:white; font:700 .78rem/1 "Instrument Sans",system-ui; letter-spacing:.02em }
+.hero { color:var(--ink); grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); padding-block:clamp(65px,9vw,126px) }
+h1 { font-size:clamp(3.6rem,7.3vw,7.15rem); font-weight:700; line-height:.98; letter-spacing:-.07em }
+h1 span { display:block }
+h2 { font-size:clamp(2.15rem,4.8vw,3.85rem); font-weight:650 }
+.label,.print-foot,.print-title { font-size:.73rem; letter-spacing:.095em; text-transform:uppercase }
+.lead .label,.hero-contact { color:var(--blue) }
+.deck { color:var(--muted); max-width:46ch }
+.deck strong { color:var(--ink); font-weight:650 }
+.button { background:var(--blue); color:white; border-radius:8px }
+.button:hover { background:#10463a }
+.lead .links { gap:4px 18px }
+.lead .links a { min-height:40px; color:var(--muted); font-size:.92rem }
+.lead .links a:hover { color:var(--blue) }
+.lead .links svg { width:17px; height:17px }
+.language-print { min-height:330px; border-radius:16px; background:var(--night); border-color:#365353 }
+.language-print:hover { border-color:#76998b }
+.print-title,.print-foot { border-color:#7aa39670; color:#d0e5de }
+.contours { inset:0; transform:none; mask-image:none; background:radial-gradient(ellipse at 72% 57%,#265652,transparent 70%),linear-gradient(#97b8a91c 1px,transparent 1px),linear-gradient(90deg,#97b8a91c 1px,transparent 1px); background-size:auto,28px 28px,28px 28px }
+.specimen { color:#e4f6eb; font-size:clamp(4.5rem,8vw,7.2rem) }
+.project { background:white; border-block:1px solid var(--line) }
+.project-head,.story,.about { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.award-badge { border-radius:6px; background:#e7f1ec; color:var(--blue) }
+.metrics { grid-template-columns:repeat(3,minmax(0,1fr)); background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:0 }
+.metrics div { border-color:var(--line); padding:clamp(12px,2.5vw,27px) }
+.metrics dd { color:var(--ink); font-weight:650; font-variant-numeric:tabular-nums }
+.metrics dt { color:var(--muted) }
+.cover { background:#e7f1ec }
+.recognition { border-color:#90b6a7 }
+summary,.recognition .links a,.translation > a { color:var(--blue) }
+.translation { padding-top:clamp(38px,6vw,72px) }
+.translation-pair { grid-template-columns:repeat(2,minmax(0,1fr)) }
+.translation-pair dd { font-family:inherit }
+.translation-pair dd[dir="rtl"] { font-family:Georgia,serif }
+.tiles figure,.translation-pair { border-radius:12px }
+.tiles a { background:#18262d }
+.topic-list li { background:white; border-color:var(--line); color:var(--muted) }
+.contact-panel .label { color:var(--pale) }
+.contact-panel .button { background:var(--pale); color:var(--night) }
+.contact-panel .button:hover { background:#daf1e3 }
+footer { color:var(--muted) }
+.viewer-bar h2 { font-family:"Instrument Sans",system-ui }
+.viewer-controls button:hover { background:#e7f1ec }
+@media (max-width:800px) {
+  .wrap,.hero { width:calc(100% - 40px) }
+  .hero,.project-head,.story,.about { grid-template-columns:minmax(0,1fr) }
+  .hero { padding-block:50px; gap:30px }
+  .language-print { min-height:248px; aspect-ratio:1.6 }
+  .tiles { grid-template-columns:minmax(0,1fr) }
+}
+@media (max-width:580px) {
+  header .bar { flex-wrap:wrap; gap:4px 12px; padding-block:9px }
+  header nav { gap:2px 13px }
+  header nav a { min-height:36px; padding-block:4px }
+  .hero h1 { font-size:clamp(2.85rem,13vw,4.1rem) }
+  .language-print { min-height:224px; aspect-ratio:auto }
+  .metrics div { padding:11px 8px }
+  .metrics dt { font-size:.8rem }
+  .translation-pair { grid-template-columns:minmax(0,1fr) }
+  .contact-panel { align-items:flex-start; flex-direction:column }
+}
