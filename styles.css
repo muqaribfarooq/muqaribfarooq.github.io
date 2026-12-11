@@ -119,10 +119,30 @@ dialog img { display: block; width: 100%; height: min(70vh,800px); object-fit: c
 .translation-pair div { padding: clamp(18px, 3vw, 34px); background: white }
 .translation-pair dt { color: var(--muted); font-weight: 600 }
 .translation-pair dd { margin-top: 12px; font: 400 clamp(1.45rem, 2.5vw, 2.15rem)/1.65 Georgia, serif }
-.resume-link { display: inline-block; margin-top: 14px; font-weight: 650 }
 @media (max-width: 680px) { .translation-pair { grid-template-columns: 1fr } }
 .about p + p { margin-top: 1em }
 .viewer-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap }
 .viewer-controls div { display: flex; gap: 8px }
 .viewer-controls button { font: inherit; color: var(--ink); background: white; padding: 8px 14px; border: 1px solid var(--line); border-radius: 5px; cursor: pointer }
 .viewer-controls button:hover { background: #e5eafb }
+
+/* Portfolio refresh */
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center }
+.hero-contact { color: white; font-weight: 650; padding-block: 10px }
+.award-badge { display: inline-flex; margin: 22px 0 0; padding: .4rem .85rem; background: #f4ead1; color: #654016; border-radius: 999px; font-size: .9rem; font-weight: 700 }
+.award-badge + .metrics { margin-top: 16px }
+.metrics div { min-width: 0; overflow-wrap: anywhere }
+.topic-list { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 18px 0 0; padding: 0 }
+.topic-list li { padding: .35rem .7rem; border: 1px solid #c9d3ee; border-radius: 6px; background: #eaf0ff; color: #263674; font-size: .9rem; font-weight: 600 }
+.contact { padding-bottom: clamp(40px, 7vw, 88px) }
+.contact-panel { display: flex; justify-content: space-between; align-items: center; gap: 26px; padding: clamp(24px, 5vw, 64px); border-radius: 16px; background: var(--night); color: white }
+.contact-panel .label { color: var(--pale); margin-bottom: 9px }
+.contact-panel p:last-child { margin: 14px 0 0; color: #d9dfea }
+.contact-panel .button { flex-shrink: 0 }
+@media (max-width: 600px) {
+  header .bar { flex-wrap: wrap; justify-content: space-between; padding-block: 10px }
+  header nav { flex-wrap: wrap; justify-content: flex-start; column-gap: 12px; row-gap: 3px }
+  header nav a { padding-block: 4px }
+  .contact-panel { align-items: flex-start; flex-direction: column }
+}
+@media (max-width: 360px) { .hero h1 { font-size: clamp(2.8rem, 14vw, 3.2rem) } }
