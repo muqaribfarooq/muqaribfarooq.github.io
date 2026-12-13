@@ -1,36 +1,58 @@
 const viewer = document.querySelector('dialog');
-const slides = Array.from(document.querySelectorAll('[data-view]'));
-
+const slides = [...document.querySelectorAll('[data-view]')];
 if (viewer && typeof viewer.showModal === 'function' && slides.length) {
   const title = viewer.querySelector('h2');
   const image = viewer.querySelector('img');
   const original = viewer.querySelector('.original');
+  const position = viewer.querySelector('#viewer-position');
+  const arrows = [...viewer.querySelectorAll('[data-step]')];
+  let queue = [];
   let current = 0;
+  let opener;
 
   function showSlide(index) {
-    current = (index + slides.length) % slides.length;
-    const slide = slides[current];
+    current = (index + queue.length) % queue.length;
+    const slide = queue[current];
     title.textContent = slide.dataset.view;
     image.src = slide.href;
     image.alt = slide.querySelector('img').alt;
     original.href = slide.href;
+    position.textContent = `${current + 1} / ${queue.length}`;
   }
-
-  slides.forEach((link, index) => {
-    link.addEventListener('click', event => {
-      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  function open(slide, group, link) {
+    queue = group;
+    opener = link;
+    arrows.forEach(button => { button.hidden = queue.length < 2; });
+    showSlide(queue.indexOf(slide));
+    viewer.showModal();
+  }
+  function modified(event) {
+    return event.metaKey || event.ctrlKey || event.shiftKey || event.altKey;
+  }
+  for (const slide of slides) {
+    slide.addEventListener('click', event => {
+      if (modified(event)) return;
       event.preventDefault();
-      showSlide(index);
-      viewer.showModal();
+      const group = slide.closest('.tiles')
+        ? slides.filter(item => item.closest('.tiles') && !item.closest('[hidden]'))
+        : [slide];
+      open(slide, group, slide);
     });
+  }
+  const preview = document.querySelector('[data-run-preview]');
+  preview?.addEventListener('click', event => {
+    if (modified(event)) return;
+    const group = slides.filter(slide => slide.closest('figure')?.dataset.kind === 'runs');
+    const imageLink = group.find(slide => slide.href === preview.href);
+    if (!imageLink) return;
+    event.preventDefault();
+    open(imageLink, group, preview);
   });
-
   viewer.querySelector('.close-viewer').addEventListener('click', () => viewer.close());
-  viewer.querySelectorAll('[data-step]').forEach(button => {
-    button.addEventListener('click', () => showSlide(current + Number(button.dataset.step)));
-  });
+  viewer.addEventListener('close', () => opener?.focus({preventScroll:true}));
+  arrows.forEach(button => button.addEventListener('click', () => showSlide(current + Number(button.dataset.step))));
   viewer.addEventListener('keydown', event => {
-    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+    if (queue.length > 1 && ['ArrowLeft','ArrowRight'].includes(event.key)) {
       event.preventDefault();
       showSlide(current + (event.key === 'ArrowLeft' ? -1 : 1));
     }
@@ -42,7 +64,6 @@ if (viewer && typeof viewer.showModal === 'function' && slides.length) {
         event.clientY < box.top || event.clientY > box.bottom) viewer.close();
   });
 }
-
 
 // Keep the real results in the HTML for screen readers and no-JS visitors.
 const results = document.querySelector('.metrics');
