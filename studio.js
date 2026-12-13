@@ -108,3 +108,45 @@
     });
   }
 })();
+
+(() => {
+  const next = document.querySelector('#next-tech-quote');
+  const output = document.querySelector('#tech-quote-text');
+  if (!next || !output) return;
+  const quotes = [
+    "Good code makes the next change easier.",
+    "A useful test fails for a reason you can explain.",
+    "The best bug report shows what happened, not just what broke.",
+    "Name the problem before you name the framework.",
+    "Fast is useful. Predictably fast is better.",
+    "Version control lets you be bold without losing your way back.",
+    "Measure first. Optimize the part that actually costs you time.",
+    "A clever shortcut is expensive if every teammate has to rediscover it.",
+    "An empty state is part of the product, not an edge case.",
+    "The best data pipeline makes missing data hard to mistake for zero.",
+    "A model score tells you where to look. An example tells you what to fix.",
+    "Better examples can teach a model more than another hour of training.",
+    "A translation can get the words right and still miss the meaning.",
+    "If the AI is guessing, the interface should say so.",
+    "Make the easy path safe and the unusual path possible.",
+    "Documentation is a note to the next person, including future you."
+  ];
+  let last = 0;
+  let queue = [];
+
+  function shuffle(excludeFirstCycleQuote = false) {
+    queue = quotes.map((_, i) => i).filter(i => !excludeFirstCycleQuote || i !== last);
+    for (let i = queue.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [queue[i], queue[j]] = [queue[j], queue[i]];
+    }
+    if (queue[0] === last) [queue[0], queue[1]] = [queue[1], queue[0]];
+  }
+  shuffle(true);
+  next.hidden = false;
+  next.addEventListener('click', () => {
+    if (!queue.length) shuffle();
+    last = queue.shift();
+    output.textContent = quotes[last];
+  });
+})();
