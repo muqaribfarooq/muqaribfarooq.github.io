@@ -124,3 +124,10 @@ dialog>img{height:min(58dvh,710px);background:#0b1519;border-radius:8px}
 .quote-content blockquote p{margin:0;font-size:clamp(1.12rem,2.6vw,1.85rem);line-height:1.32;letter-spacing:-.03em;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
 .quote-next.button{width:46px;min-height:46px;display:inline-grid;place-items:center;padding:0;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);box-shadow:none}
 .quote-next.button:hover{background:var(--surface);color:var(--accent)}
+
+.hero-type .role{margin:0;min-height:0}
+.role .hero-role-stack{display:grid}
+.hero-role-stack > span{grid-area:1 / 1}
+.hero-role-measure{visibility:hidden;pointer-events:none}
+#hero-role-toggle{display:block;min-height:34px;margin-top:.32rem;padding:.18rem 0;background:transparent;border:0;color:#d4e5df;font-size:.8rem;text-decoration:underline;text-underline-offset:.2em}
+#hero-role-toggle:hover{color:#fff}

@@ -19,10 +19,10 @@
 <meta name="twitter:card" content="summary">
 <link rel="preload" href="assets/kashmir-blue-hour.webp" as="image" type="image/webp" fetchpriority="high">
 <link rel="stylesheet" href="styles.css?v=cinema-1">
-<link rel="stylesheet" href="cinema.css?v=4">
+<link rel="stylesheet" href="cinema.css?v=5">
 <script>try{if(localStorage.getItem("mf-theme")==="light")document.documentElement.dataset.theme="light"}catch{}</script>
 <script defer src="gallery.js?v=cinema-2"></script>
-<script defer src="studio.js?v=3"></script>
+<script defer src="studio.js?v=4"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +34,15 @@
  <div class="wrap hero-layout"><div class="hero-copy">
    <p class="label place">Hello, I’m</p>
    <h1 id="name">Muqarib<br>Farooq<span aria-hidden="true">.</span></h1>
-   <p class="role"><span class="visually-hidden">Full-stack development, applied AI and Kashmiri NLP</span><span id="hero-role" aria-hidden="true">Full-stack development</span></p>
+   <div class="hero-type">
+     <p class="role"><span class="visually-hidden">I’m an aspiring full-stack developer. I’m currently learning AI. I’m a second-year Computer Applications student.</span><span class="hero-role-stack" aria-hidden="true">
+       <span class="hero-role-measure">I’m an aspiring full-stack developer.</span>
+       <span class="hero-role-measure">I’m currently learning AI.</span>
+       <span class="hero-role-measure">I’m a second-year Computer Applications student.</span>
+       <span id="hero-role">I’m an aspiring full-stack developer.</span>
+     </span></p>
+     <button id="hero-role-toggle" type="button" hidden>Pause text animation</button>
+   </div>
    <p class="hero-intro">Computer Applications student exploring full-stack development and AI. Co-built Kathe Bathe, an English-to-Kashmiri translation model.</p>
    <div class="hero-actions"><a class="button" href="#project">Explore Kathe Bathe</a><a class="hero-contact" href="#about">More about me</a></div>
  </div><a class="hero-index" href="#project"><span>Featured case study</span><strong>Kathe Bathe</strong><span>KATHE 2026 · Award winner</span></a></div>

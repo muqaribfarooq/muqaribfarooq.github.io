@@ -16,22 +16,54 @@
   });
   const hero = document.querySelector('.hero');
   const role = document.querySelector('#hero-role');
-  const roles = ['Full-stack development', 'Applied AI', 'Kashmiri NLP'];
-  let roleIndex = 0;
-  let interval = 0;
+  const motionToggle = document.querySelector('#hero-role-toggle');
+  const roles = [...document.querySelectorAll('.hero-role-measure')].map(el => el.textContent.trim());
+  let phrase = 0, count = roles[0].length, deleting = true, timer, paused = false;
+
+  function tick() {
+    if (paused || reduced.matches) return;
+    if (document.hidden || hero.getBoundingClientRect().bottom < 60) {
+      timer = setTimeout(tick, 350);
+      return;
+    }
+    let delay;
+    const current = roles[phrase];
+    if (deleting) {
+      count -= 1;
+      role.textContent = current.slice(0, count);
+      delay = 28;
+      if (count === 0) {
+        deleting = false;
+        phrase = (phrase + 1) % roles.length;
+        delay = 240;
+      }
+    } else {
+      count += 1;
+      role.textContent = current.slice(0, count);
+      delay = 47;
+      if (count === current.length) {
+        deleting = true;
+        delay = 2100;
+      }
+    }
+    timer = setTimeout(tick, delay);
+  }
+
   const syncMotion = () => {
-    clearInterval(interval);
-    roleIndex = 0;
+    clearTimeout(timer);
     role.textContent = roles[0];
-    if (reduced.matches) return;
-    interval = setInterval(() => {
-      if (document.hidden || hero.getBoundingClientRect().bottom < 60) return;
-      roleIndex += 1;
-      if (roleIndex === roles.length - 1) clearInterval(interval);
-      role.textContent = roles[roleIndex];
-      role.animate?.([{opacity: .4, transform:'translateY(5px)'}, {opacity:1, transform:'none'}], {duration:280});
-    }, 2200);
+    phrase = 0;
+    count = roles[0].length;
+    deleting = true;
+    motionToggle.hidden = reduced.matches;
+    if (!reduced.matches && !paused) timer = setTimeout(tick, 2100);
   };
+  motionToggle.addEventListener('click', () => {
+    paused = !paused;
+    clearTimeout(timer);
+    motionToggle.textContent = paused ? 'Resume text animation' : 'Pause text animation';
+    if (!paused && !reduced.matches) timer = setTimeout(tick, 350);
+  });
   syncMotion();
   reduced.addEventListener?.('change', syncMotion);
   if (matchMedia('(pointer:fine)').matches) {
