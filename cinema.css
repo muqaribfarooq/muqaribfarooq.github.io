@@ -118,11 +118,9 @@ dialog>img{height:min(58dvh,710px);background:#0b1519;border-radius:8px}
 @media(max-width:540px){.viewer-bar{align-items:flex-start;flex-wrap:nowrap}.viewer-bar h2{font-size:1.02rem}.contact-panel{align-items:flex-start}.contact-actions .button{min-height:44px}.viewer-controls .original{min-height:44px;display:inline-flex;align-items:center}}
 
 .tech-quotes{padding-bottom:clamp(36px,6vw,72px)}
-.quote-card{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);align-items:center;gap:clamp(18px,5vw,60px);padding:clamp(20px,4.5vw,52px);background:var(--surface);border:1px solid var(--line);border-radius:17px}
-.quote-intro h2{margin:.35rem 0 .65rem;font-size:clamp(2rem,4.3vw,3.5rem);letter-spacing:-.06em}
-.quote-intro p:not(.label){color:var(--muted)}
-.quote-content blockquote{margin:0 0 .9rem;padding-inline-start:clamp(14px,2vw,26px);border-inline-start:3px solid var(--accent)}
-.quote-content blockquote p{margin:0;min-height:2.5em;font-size:clamp(1.28rem,2.75vw,2rem);line-height:1.28;letter-spacing:-.03em;font-weight:650;color:var(--ink)}
-.quote-next.button{min-height:44px;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);box-shadow:none}
+.quote-card{padding:clamp(16px,3.25vw,34px);background:var(--surface);border:1px solid var(--line);border-radius:17px}
+.quote-content{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:clamp(12px,3vw,30px)}
+.quote-content blockquote{margin:0;padding-inline-start:clamp(12px,2vw,24px);border-inline-start:3px solid var(--accent)}
+.quote-content blockquote p{margin:0;font-size:clamp(1.12rem,2.6vw,1.85rem);line-height:1.32;letter-spacing:-.03em;font-weight:650;color:var(--ink);overflow-wrap:anywhere}
+.quote-next.button{width:46px;min-height:46px;display:inline-grid;place-items:center;padding:0;background:var(--accent);color:var(--on-accent);border:1px solid var(--accent);box-shadow:none}
 .quote-next.button:hover{background:var(--surface);color:var(--accent)}
-@media(max-width:650px){.quote-card{grid-template-columns:minmax(0,1fr)}.quote-content blockquote p{min-height:3.85em}}
