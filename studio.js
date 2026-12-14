@@ -5,7 +5,9 @@
   const setTheme = (mode) => {
     root.dataset.theme = mode;
     const isLight = mode === 'light';
-    theme.textContent = isLight ? 'Dark mode' : 'Light mode';
+    const themeLabel = isLight ? 'Dark mode' : 'Light mode';
+    theme.querySelector('.theme-label').textContent = themeLabel;
+    theme.setAttribute('aria-label', themeLabel);
     document.querySelector('meta[name=theme-color]').content = isLight ? '#f0f4f1' : '#0c1419';
   };
   setTheme(root.dataset.theme);

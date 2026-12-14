@@ -130,3 +130,33 @@ dialog>img{height:min(58dvh,710px);background:#0b1519;border-radius:8px}
 .hero-role-measure{visibility:hidden;pointer-events:none}
 #hero-role-toggle{display:block;min-height:34px;margin-top:.32rem;padding:.18rem 0;background:transparent;border:0;color:#d4e5df;font-size:.8rem;text-decoration:underline;text-underline-offset:.2em}
 #hero-role-toggle:hover{color:#fff}
+
+/* Phone polish without changing the desktop layout. */
+.theme-toggle svg{display:none}
+@media(max-width:640px){
+ .site-head .bar{gap:.38rem}
+ .site-nav{gap:clamp(.4rem,2.1vw,1.15rem)}
+ .site-head .brand{min-height:44px}
+ .theme-toggle{width:44px;min-height:44px;padding:0;display:grid;place-items:center}
+ .theme-toggle .theme-label{display:none}
+ .theme-toggle .theme-sun{display:block}
+ :root[data-theme="light"] .theme-toggle .theme-sun{display:none}
+ :root[data-theme="light"] .theme-toggle .theme-moon{display:block}
+ .hero{padding-block:clamp(42px,8svh,65px) 36px}
+ #hero-role-toggle{min-height:44px;margin-top:0}
+ .hero .hero-actions{margin-top:1.15rem}
+ .filter-row{column-gap:8px;row-gap:8px}
+ .filter-row button{padding-inline:.68rem}
+ .viewer-bar{gap:8px}
+ .viewer-controls{column-gap:12px;row-gap:4px}
+ dialog>img{height:min(49dvh,550px);margin-block:8px}
+}
+@media(max-width:355px){
+ .site-nav{gap:.4rem}
+ .site-nav a{font-size:.74rem}
+ .site-head .bar{gap:.26rem}
+ .hero h1{font-size:clamp(3.15rem,16.6vw,3.65rem)}
+}
+@media(max-height:510px) and (orientation:landscape){
+ dialog>img{height:44dvh}
+}
