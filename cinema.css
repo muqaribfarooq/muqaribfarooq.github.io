@@ -30,7 +30,7 @@ a{color:inherit} a:focus-visible,button:focus-visible,summary:focus-visible{outl
  background:#101f25;color:#f3faf7;padding:clamp(80px,11vh,155px) 0 clamp(54px,9vh,110px);
 }
 .hero-photo,.hero-scrim{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.hero-photo{background:#203c48 url('assets/kashmir-blue-hour.webp') center 54%/cover no-repeat;transform:scale(1.045) translate(var(--hero-x,0px),var(--hero-y,0px));transition:transform .45s ease-out}
+.hero-photo{background:#203c48 url('assets/kashmir-blue-hour.webp') center 54%/cover no-repeat}
 .hero-scrim{background:linear-gradient(90deg,rgba(3,12,18,.92),rgba(4,14,20,.65) 43%,rgba(4,16,24,.23) 82%),linear-gradient(0deg,#081418 1%,transparent 62%)}
 .hero-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,250px);align-items:end;gap:28px}
 .hero-copy{min-width:0}.hero .place{color:#c1e7d5;margin-bottom:1.4rem;letter-spacing:.13em}
@@ -38,7 +38,6 @@ a{color:inherit} a:focus-visible,button:focus-visible,summary:focus-visible{outl
 .hero h1 span{color:#b4efd3}
 .hero-intro{max-width:34ch;margin-top:1.15rem;color:#d9e6e5;font-size:clamp(1rem,2vw,1.2rem)}
 .role{color:#b4efd3;font-size:clamp(1.22rem,3vw,2.02rem);font-weight:600;min-height:1.4em;line-height:1.35}
-.role span[aria-hidden]{display:inline-block}
 .hero .hero-actions{margin-top:1.8rem}
 .hero .button{background:#b4efd3;color:#10271f;border-color:#b4efd3;box-shadow:none}
 .hero .button:hover{background:#d2ffe8}.hero .hero-contact{color:#edf9f4}
@@ -126,8 +125,8 @@ dialog>img{height:min(58dvh,710px);background:#0b1519;border-radius:8px}
 .quote-next.button:hover{background:var(--surface);color:var(--accent)}
 
 .hero-type .role{margin:0;min-height:0}
-.role .hero-role-stack{display:grid}
-.hero-role-stack > span{grid-area:1 / 1}
+.role .hero-role-stack{display:grid;grid-template-columns:minmax(0,1fr);width:100%;text-align:left;justify-items:stretch}
+.hero-role-stack > span{grid-area:1 / 1;min-width:0;overflow-wrap:anywhere}
 .hero-role-measure{visibility:hidden;pointer-events:none}
 #hero-role-toggle{display:block;min-height:34px;margin-top:.32rem;padding:.18rem 0;background:transparent;border:0;color:#d4e5df;font-size:.8rem;text-decoration:underline;text-underline-offset:.2em}
 #hero-role-toggle:hover{color:#fff}

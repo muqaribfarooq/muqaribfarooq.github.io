@@ -66,15 +66,6 @@
   });
   syncMotion();
   reduced.addEventListener?.('change', syncMotion);
-  if (matchMedia('(pointer:fine)').matches) {
-    hero.addEventListener('pointermove', (event) => {
-      if (reduced.matches || event.pointerType !== 'mouse') return;
-      const box = hero.getBoundingClientRect();
-      hero.style.setProperty('--hero-x', ((event.clientX - box.left) / box.width - .5) * 18 + 'px');
-      hero.style.setProperty('--hero-y', ((event.clientY - box.top) / box.height - .5) * 10 + 'px');
-    });
-    hero.addEventListener('pointerleave', () => { hero.style.removeProperty('--hero-x'); hero.style.removeProperty('--hero-y'); });
-  }
   const links = [...document.querySelectorAll('.site-nav a')];
   const sections = links.map(link => document.querySelector(link.hash));
   let queued = false;

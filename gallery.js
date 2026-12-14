@@ -126,7 +126,6 @@ if (results && 'IntersectionObserver' in window &&
 if ('IntersectionObserver' in window && typeof Element.prototype.animate === 'function' &&
     !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const nameHeading = document.querySelector('#name');
   const about = document.querySelector('#about');
   const activeReveals = new Set();
 
@@ -158,6 +157,6 @@ if ('IntersectionObserver' in window && typeof Element.prototype.animate === 'fu
   const supportingSections = document.querySelectorAll(
     '.project-head, .translation-pair, .tiles figure, .contact-panel'
   );
-  [nameHeading, about, ...supportingSections].filter(Boolean)
+  [about, ...supportingSections].filter(Boolean)
     .forEach(target => revealObserver.observe(target));
 }
